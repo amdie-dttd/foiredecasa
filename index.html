@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Location – Foire Internationale de Casablanca | AMDIE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2933;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 650px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #003366;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .email-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 24px;
+            background-color: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .email-button:hover {
+            background-color: #00509e;
+        }
+
+        .lang-switch {
+            margin-top: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #00509e;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="fr">
+        <h1>Location – Foire Internationale de Casablanca</h1>
+        <p>
+            Pour toute demande de location ou d’organisation d’événement
+            à la Foire Internationale de Casablanca,
+            veuillez adresser votre demande par email à l’adresse suivante :
+        </p>
+
+        <a class="email-button" href="mailto:reservation.foiredecasa@amdie.gov.ma">
+            reservation.foiredecasa@amdie.gov.ma
+        </a>
+
+        <div class="lang-switch" onclick="switchLang('en')">
+            English version
+        </div>
+
+        <footer>
+            © AMDIE – Agence Marocaine de Développement des Investissements et des Exportations
+        </footer>
+    </div>
+
+    <div id="en" style="display:none;">
+        <h1>Rental – Casablanca International Fair</h1>
+        <p>
+            For any rental request or event organization
+            at the Casablanca International Fair,
+            please send your request by email to:
+        </p>
+
+        <a class="email-button" href="mailto:reservation.foiredecasa@amdie.gov.ma">
+            reservation.foiredecasa@amdie.gov.ma
+        </a>
+
+        <div class="lang-switch" onclick="switchLang('fr')">
+            Version française
+        </div>
+
+        <footer>
+            © AMDIE – Moroccan Agency for Investment and Export Development
+        </footer>
+    </div>
+
+</div>
+
+<script>
+    function switchLang(lang) {
+        document.getElementById('fr').style.display = (lang === 'fr') ? 'block' : 'none';
+        document.getElementById('en').style.display = (lang === 'en') ? 'block' : 'none';
+    }
+
+    // Automatic language detection
+    const userLang = navigator.language || navigator.userLanguage;
+    if (userLang.startsWith('en')) {
+        switchLang('en');
+    } else {
+        switchLang('fr');
+    }
+</script>
+
+</body>
+</html>
